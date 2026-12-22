@@ -1,0 +1,15 @@
+{
+	"commandTidy": "Tidy whitespace in current note",
+	"ribbonTidy": "Tidy whitespace",
+	"noticeTidied": "Tidied {count} lines",
+	"noticeOptedOut": "This note has opted out of {name}",
+	"noticeNothing": "Nothing to tidy",
+	"settingCollapseName": "Collapse blank lines",
+	"settingCollapseDesc": "Replace runs of blank lines with a single blank line.",
+	"settingConfirmName": "Confirm before tidying",
+	"settingConfirmDesc": "Show a summary and ask before changing the note.",
+	"modalTitle": "Tidy whitespace",
+	"modalBody": "{count} lines will change.",
+	"modalConfirm": "Tidy",
+	"modalCancel": "Cancel"
+}
