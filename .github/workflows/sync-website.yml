@@ -1,0 +1,24 @@
+name: Sync website
+
+on:
+    release:
+        types: [published]
+    workflow_dispatch:
+        inputs:
+            tag:
+                description: Release tag to sync
+                required: true
+                type: string
+
+permissions: {}
+
+jobs:
+    sync:
+        permissions:
+            contents: read
+        uses: keep-iterating/obsidian-plugin-workflows/.github/workflows/website-sync.yml@main
+        with:
+            website-repo: ${{ vars.WEBSITE_REPO }}
+            tag: ${{ inputs.tag }}
+        secrets:
+            WEBSITE_SYNC_TOKEN: ${{ secrets.WEBSITE_SYNC_TOKEN }}

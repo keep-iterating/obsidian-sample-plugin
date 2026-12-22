@@ -1,0 +1,16 @@
+name: Release
+
+on:
+    push:
+        tags: ['*']
+    workflow_dispatch:
+
+permissions: {}
+
+jobs:
+    release:
+        permissions:
+            contents: write
+            id-token: write
+            attestations: write
+        uses: keep-iterating/obsidian-plugin-workflows/.github/workflows/plugin-release.yml@main
