@@ -1,0 +1,10 @@
+{
+	"id": "template-demo",
+	"name": "Template Demo",
+	"version": "0.0.0",
+	"minAppVersion": "1.8.7",
+	"description": "Demo plugin for the keep-iterating plugin template.",
+	"author": "keep-iterating",
+	"authorUrl": "https://github.com/keep-iterating",
+	"isDesktopOnly": false
+}
