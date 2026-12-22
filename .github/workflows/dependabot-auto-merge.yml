@@ -1,3 +1,7 @@
+# Prerequisites: enable "Allow auto-merge" (Settings > General), and require the
+# `checks / checks` status on main with a branch ruleset or protection rule.
+# Without the first, `gh pr merge --auto` fails; without the second, a pull
+# request can merge before CI finishes.
 name: Dependabot auto-merge
 
 on: pull_request

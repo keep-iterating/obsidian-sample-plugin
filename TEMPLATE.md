@@ -24,7 +24,8 @@ This is the plugin template. It ships a working demo plugin (`template-demo`) so
 3. Create a fine-grained token limited to the website repository with Contents read and write. Save it as the plugin secret `WEBSITE_SYNC_TOKEN`, and set the plugin variable `WEBSITE_REPO` to `owner/website-repo`. Setup prints the `gh` commands.
 4. In the website repository, open Settings, then Pages, and set Source to GitHub Actions.
 5. Edit `site.config.json` in the website repository and add your logo.
-6. For the first release only, submit the plugin to [obsidianmd/obsidian-releases](https://github.com/obsidianmd/obsidian-releases). The README explains how.
+6. In the plugin repository, open Settings, then General, and turn on "Allow auto-merge". Then add a branch ruleset (or branch protection rule) for `main` that requires the status check `checks / checks` (the `checks` job of `ci.yml`, which calls the shared `plugin-checks.yml`). Dependabot auto-merge needs both: without "Allow auto-merge", `gh pr merge --auto` fails, and without the required check a pull request can merge before CI finishes. Run CI once first so the check name appears in the picker.
+7. For the first release only, submit the plugin to [obsidianmd/obsidian-releases](https://github.com/obsidianmd/obsidian-releases). The README explains how.
 
 Until `WEBSITE_REPO` and `WEBSITE_SYNC_TOKEN` exist, the sync workflow skips with a warning and stays green.
 
@@ -79,3 +80,8 @@ The files in `.github/workflows/` are thin callers of reusable workflows in `kee
 - To pin a known version, change `@main` or `@v1` to a full tag such as `@v1.0.0`.
 
 If you delete `sync-website.yml`, your docs are no longer pushed to a website on release.
+
+## Credits
+
+- Scaffolded from the official [Obsidian sample plugin](https://github.com/obsidianmd/obsidian-sample-plugin) (0BSD).
+- `AGENTS.md` rules are adapted from [obsidian-dev-skills](https://github.com/davidvkimball/obsidian-dev-skills) (MIT).

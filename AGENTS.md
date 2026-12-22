@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Guidance for AI coding agents and human contributors working on this Obsidian plugin. The rules are adapted from obsidian-dev-skills (MIT) conventions and the Obsidian developer policies, and are copied here as text, not installed as a dependency. Credit: obsidian-dev-skills (MIT).
+Guidance for AI coding agents and human contributors working on this Obsidian plugin. The rules are adapted from [obsidian-dev-skills](https://github.com/davidvkimball/obsidian-dev-skills) (MIT) and the Obsidian developer policies, and are copied here as text, not installed as a dependency.
 
 ## Project
 
