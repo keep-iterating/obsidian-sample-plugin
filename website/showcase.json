@@ -1,0 +1,16 @@
+[
+	{
+		"title": "Strip trailing whitespace",
+		"description": "Trailing spaces and tabs at the end of lines are removed.",
+		"before": "First line   \nSecond line\t\nThird line  \n",
+		"after": "First line\nSecond line\nThird line\n",
+		"language": "markdown"
+	},
+	{
+		"title": "Collapse blank lines, leave code alone",
+		"description": "Runs of blank lines become one, but a fenced code block is left exactly as written.",
+		"before": "Intro\n\n\n\nBody\n\n```text\nkeep  \n\n\n\nthis\n```\n",
+		"after": "Intro\n\nBody\n\n```text\nkeep  \n\n\n\nthis\n```\n",
+		"language": "markdown"
+	}
+]
