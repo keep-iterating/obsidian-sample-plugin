@@ -142,6 +142,9 @@ export function applySetup(root, answers) {
 		`github: [${answers.owner}]\n`,
 	);
 	writeLicense(root, answers);
+	// Template-only files: the new plugin has no use for them, and its own
+	// `npm test` must not depend on files setup deletes.
+	rmSync(join(root, 'tests', 'setup.test.ts'), { force: true });
 
 	const replacements = [
 		['Template Demo', answers.name],
@@ -156,8 +159,6 @@ export function applySetup(root, answers) {
 	];
 	for (const file of targets) {
 		if (!existsSync(file)) continue;
-		// The template's own setup test mentions the placeholders on purpose.
-		if (file.endsWith('setup.test.ts')) continue;
 		replaceInFile(file, replacements);
 	}
 
@@ -175,6 +176,19 @@ export function applySetup(root, answers) {
 	resetChangelog(root);
 	rmSync(join(root, 'TEMPLATE.md'), { force: true });
 	regenerateReadme(root);
+	removeSetupScripts(root);
+}
+
+// Run last: when root is the template itself, this deletes the running script.
+// Node has already loaded it, so that is safe. changelog.mjs stays: version-bump uses it.
+function removeSetupScripts(root) {
+	const pkgPath = join(root, 'package.json');
+	const pkg = readJson(pkgPath);
+	delete pkg.scripts?.setup;
+	writeJson(pkgPath, pkg);
+	for (const rel of ['setup.mjs', 'setup-lib.mjs', 'licenses']) {
+		rmSync(join(root, 'scripts', rel), { recursive: true, force: true });
+	}
 }
 
 function regenerateReadme(root) {

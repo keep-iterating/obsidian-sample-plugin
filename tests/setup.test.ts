@@ -25,6 +25,7 @@ const COPIED = [
 	'CONTRIBUTING.md',
 	'versions.json',
 	'TEMPLATE.md',
+	'scripts',
 	'styles.css',
 	'.github/FUNDING.yml',
 ];
@@ -117,6 +118,19 @@ describe('applySetup', () => {
 		expect(readFileSync(join(dir, 'CONTRIBUTING.md'), 'utf8')).toContain(
 			'Credits',
 		);
+	});
+
+	it('removes template-only files and the setup script', () => {
+		applySetup(dir, answers);
+		expect(existsSync(join(dir, 'tests/setup.test.ts'))).toBe(false);
+		expect(existsSync(join(dir, 'scripts/setup.mjs'))).toBe(false);
+		expect(existsSync(join(dir, 'scripts/setup-lib.mjs'))).toBe(false);
+		expect(existsSync(join(dir, 'scripts/licenses'))).toBe(false);
+		expect(existsSync(join(dir, 'scripts/changelog.mjs'))).toBe(true);
+		const pkg = JSON.parse(
+			readFileSync(join(dir, 'package.json'), 'utf8'),
+		) as { scripts: Record<string, string> };
+		expect(pkg.scripts.setup).toBeUndefined();
 	});
 
 	it('resets the changelog to an empty Unreleased section', () => {
