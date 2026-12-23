@@ -24,7 +24,7 @@
 	"repository": "https://github.com/keep-iterating/obsidian-sample-plugin",
 	"devDependencies": {
 		"@eslint/js": "^9.39.4",
-		"@types/node": "^22.15.17",
+		"@types/node": "^26.6.12",
 		"esbuild": "0.28.2",
 		"eslint": "^9.39.4",
 		"eslint-plugin-obsidianmd": "^0.6.0",
