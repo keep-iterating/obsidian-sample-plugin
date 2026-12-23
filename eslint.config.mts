@@ -1,5 +1,7 @@
 import obsidianmd from 'eslint-plugin-obsidianmd';
+import js from '@eslint/js';
 import globals from 'globals';
+import tseslint from 'typescript-eslint';
 import { globalIgnores, defineConfig } from 'eslint/config';
 
 export default defineConfig(
@@ -8,7 +10,6 @@ export default defineConfig(
 		'dist',
 		'esbuild.config.mjs',
 		'stylelint.config.mjs',
-		'version-bump.mjs',
 		'versions.json',
 		'main.js',
 		'package.json',
@@ -19,7 +20,6 @@ export default defineConfig(
 		'docs/superpowers',
 		'.superpowers',
 		'website',
-		'scripts',
 	]),
 	{
 		languageOptions: {
@@ -40,4 +40,12 @@ export default defineConfig(
 		},
 	},
 	...obsidianmd.configs.recommended,
+	{
+		// Plain Node scripts: the obsidianmd config is type-aware, so turn it off here.
+		files: ['scripts/**/*.mjs', 'version-bump.mjs'],
+		extends: [js.configs.recommended, tseslint.configs.disableTypeChecked],
+		languageOptions: {
+			globals: { ...globals.node },
+		},
+	},
 );

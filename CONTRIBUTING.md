@@ -24,3 +24,8 @@ Read [AGENTS.md](AGENTS.md) for the code rules. They apply to people as well as 
 ## Licence
 
 By contributing you agree that your contribution is licensed under the project licence (GPL-3.0).
+
+## Credits
+
+- Scaffolded from the official [Obsidian sample plugin](https://github.com/obsidianmd/obsidian-sample-plugin) (0BSD).
+- `AGENTS.md` rules are adapted from [obsidian-dev-skills](https://github.com/davidvkimball/obsidian-dev-skills) (MIT).

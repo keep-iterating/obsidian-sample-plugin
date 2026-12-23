@@ -80,8 +80,3 @@ The files in `.github/workflows/` are thin callers of reusable workflows in `kee
 - To pin a known version, change `@main` or `@v1` to a full tag such as `@v1.0.0`.
 
 If you delete `sync-website.yml`, your docs are no longer pushed to a website on release.
-
-## Credits
-
-- Scaffolded from the official [Obsidian sample plugin](https://github.com/obsidianmd/obsidian-sample-plugin) (0BSD).
-- `AGENTS.md` rules are adapted from [obsidian-dev-skills](https://github.com/davidvkimball/obsidian-dev-skills) (MIT).
