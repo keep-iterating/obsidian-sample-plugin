@@ -89,3 +89,7 @@ When confirmation is on, a **Tidy whitespace** window tells you how many lines w
 ## License
 
 GPL-3.0-only
+
+## Support
+
+If this plugin is useful to you, you can [support its development](https://github.com/sponsors/keep-iterating).
