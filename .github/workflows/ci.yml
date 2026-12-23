@@ -9,4 +9,4 @@ jobs:
         # The dependency-review job inside the shared workflow runs on pull requests.
         permissions:
             contents: read
-        uses: keep-iterating/obsidian-plugin-workflows/.github/workflows/plugin-checks.yml@main
+        uses: keep-iterating/obsidian-plugin-workflows/.github/workflows/plugin-checks.yml@v1

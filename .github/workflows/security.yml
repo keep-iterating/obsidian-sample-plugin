@@ -15,4 +15,4 @@ jobs:
             security-events: write
             contents: read
             actions: read
-        uses: keep-iterating/obsidian-plugin-workflows/.github/workflows/plugin-security.yml@main
+        uses: keep-iterating/obsidian-plugin-workflows/.github/workflows/plugin-security.yml@v1
